@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>U.S. Tequila &amp; Mezcal: Deep-Dive Supply &amp; Pricing Analysis</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
+<style>
+  @page { size: letter; margin: 0.6in 0.7in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in 0.6in;
+    overflow-x: hidden;
+  }
+  h1 { font-size: 16pt; font-weight: 700; color: #1b2a4a; margin-bottom: 2px; }
+  .subtitle {
+    font-size: 9pt; color: #5a6a7a;
+    margin-bottom: 14px; border-bottom: 2.5px solid #b5651d; padding-bottom: 6px;
+  }
+  h2 {
+    font-size: 12pt; font-weight: 700; color: #1b2a4a;
+    margin: 16px 0 6px 0; border-left: 3px solid #b5651d; padding-left: 8px;
+  }
+  h3 { font-size: 10pt; font-weight: 700; color: #2c3e50; margin: 10px 0 3px 0; }
+  p { margin-bottom: 8px; text-align: justify; }
+  .charts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 0;
+    max-width: 100%; overflow: hidden;
+  }
+  .chart-box {
+    background: #faf7f4; border: 1px solid #d5cec6; border-radius: 5px; padding: 10px 12px 6px;
+    min-width: 0; overflow: hidden;
+  }
+  .chart-title {
+    font-size: 9pt; font-weight: 700; color: #1b2a4a; text-align: center; margin-bottom: 4px;
+  }
+  .chart-container { position: relative; width: 100%; height: 190px; overflow: hidden; }
+  .chart-container canvas { max-width: 100%; }
+  .stats {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 12px 0;
+  }
+  .stat-box {
+    background: #f0f4f8; border-radius: 5px; padding: 10px 8px; text-align: center;
+  }
+  .stat-num { font-size: 18pt; font-weight: 800; color: #b5651d; line-height: 1.1; }
+  .stat-label { font-size: 8pt; color: #5a6a7a; line-height: 1.3; margin-top: 2px; }
+  .callout {
+    background: #fdf6f0; border-left: 3px solid #b5651d;
+    padding: 8px 12px; margin: 12px 0; font-size: 9.5pt;
+  }
+  .callout strong { color: #b5651d; }
+  .forecast-box {
+    background: #eef3e8; border-left: 3px solid #2e7d32;
+    padding: 8px 12px; margin: 12px 0; font-size: 9.5pt;
+  }
+  .forecast-box strong { color: #2e7d32; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0 10px;
+  }
+  th {
+    background: #1b2a4a; color: #fff; font-weight: 600;
+    padding: 5px 8px; text-align: left;
+  }
+  td { padding: 4px 8px; border-bottom: 1px solid #e0e4ea; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7fa; }
+  .neg { color: #c0392b; font-weight: 600; }
+  .pos { color: #27ae60; font-weight: 600; }
+  .page-break { page-break-before: always; }
+  .sources-page { page-break-before: always; }
+  .sources-page h2 { margin-top: 6px; }
+  .sources-page ol { font-size: 8.5pt; color: #2c3e50; line-height: 1.55; padding-left: 18px; }
+  .sources-page li { margin-bottom: 3px; }
+  .sources-page a { color: #2471a3; text-decoration: none; word-break: break-all; }
+  @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+
+<h1>U.S. Tequila &amp; Mezcal: The Hidden Margin Story</h1>
+<div class="subtitle">Supply, Pricing &amp; 3-Year Outlook (2026&ndash;2028) &nbsp;|&nbsp; Prepared March 2026 &nbsp;|&nbsp; By Zillah Bahar</div>
+
+<h2>Thesis: Profitable Deceleration, Not Decline</h2>
+
+<p>The headlines say tequila is slowing. The margin math says something different. Agave prices have collapsed 90%+ from their 2022 peak, but retail shelf prices have barely moved. The result is a <strong>historic margin expansion</strong> for large producers and brand owners&mdash;even as unit volumes soften. The real story of the tequila market in 2026 is not &ldquo;growth is over&rdquo;&mdash;it is <em>who captures the profit</em> in a market where the primary input cost has nearly vanished while the consumer-facing price holds firm.</p>
+
+<div class="forecast-box">
+<strong>Our Forecast:</strong> U.S. tequila category value grows from $6.4B to <strong>$7.2&ndash;7.6B by 2028</strong> on premiumization, even as volume stays flat. Agave prices recover from today&rsquo;s $0.15/kg floor toward <strong>$0.40&ndash;0.75/kg by 2028</strong>, gradually compressing the current extraordinary margins. The celebrity brand multiplier is fading&mdash;expect 30&ndash;40% of current brands to exit as consumer skepticism grows. Additive-free certified brands are emerging as a key growth accelerator, outpacing non-certified competitors by 10&ndash;20x at the $45+ tier. Mezcal reaches <strong>$150&ndash;170M</strong> in U.S. imports, with rising prices driven by wild agave scarcity.
+</div>
+
+<div class="stats">
+  <div class="stat-box">
+    <div class="stat-num">&minus;94%</div>
+    <div class="stat-label">Agave price crash<br/>~$1.70 &rarr; ~$0.15/kg</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">525M</div>
+    <div class="stat-label">Liters of surplus tequila<br/>in Mexico (~1 year of production)</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">2,189</div>
+    <div class="stat-label">Registered tequila brands<br/>produced at only ~140 licensed distilleries</div>
+  </div>
+</div>
+
+<h2>The Agave Crash and the Margin Asymmetry</h2>
+
+<div class="charts">
+  <div class="chart-box">
+    <div class="chart-title">Fig. 1: Blue Agave Price (USD/kg), Jalisco &mdash; 2018&ndash;2028F</div>
+    <div class="chart-container"><canvas id="chart1"></canvas></div>
+  </div>
+  <div class="chart-box">
+    <div class="chart-title">Fig. 2: Agave Cost vs. Retail Price Per 750ml Bottle (USD)</div>
+    <div class="chart-container"><canvas id="chart2"></canvas></div>
+  </div>
+</div>
+
+<p>Producing one liter of 100% agave tequila requires 8&ndash;10 kg of agave. At the 2022 peak (~$1.70/kg), agave alone cost <strong>$13&ndash;16 per liter</strong>. At today&rsquo;s floor (~$0.15&ndash;0.25/kg), that same input costs <strong>$1.20&ndash;2.50</strong>&mdash;a $10&ndash;14/liter savings flowing directly to producer gross margin. For a brand selling at $40 retail, the agave component dropped from ~$10&ndash;12 per bottle to under $2. Retail prices did not follow. The IWSR (International Wine &amp; Spirit Research) reports large producers are &ldquo;determined to preserve margin rather than engage in widespread discounting.&rdquo;</p>
+
+<p>The surplus will not clear quickly. Between 2014 and 2023, planted blue agave hectares increased <strong>167%</strong> to over 134,000 hectares, and registered growers surged from 3,180 to 42,200. Plants sown during the 2021&ndash;22 frenzy mature in 2027&ndash;2030, ensuring continued price pressure through at least 2027. The IWSR projects prices will not bottom until 2026, with meaningful recovery unlikely before 2028&ndash;29. The consensus forecast is that agave prices recover to roughly <strong>$0.40&ndash;0.75/kg by 2028</strong>&mdash;a return toward pre-boom normality, not another spike.</p>
+
+<h2>Celebrity Saturation Hits the Wall</h2>
+
+<p>Over <strong>100 celebrity-affiliated tequila brands</strong> now compete for finite shelf space. Most are contract-produced: they don&rsquo;t own distilleries but pay a licensed facility to make tequila under their label. (Every tequila bottle carries a NOM number&mdash;<em>Norma Oficial Mexicana</em>&mdash;identifying the specific distillery where it was made, regardless of brand. A single facility, NOM 1438, contract-produces 128+ different brands.) The top five producer-owners (Cuervo, Patr&oacute;n/Bacardi, Diageo/Don Julio and others) control &gt;80% of volume and capture almost all of the current margin windfall. The original proof-of-concept is now the clearest proof of ceiling: <strong>Casamigos</strong> (Diageo, acquired for $1B in 2017) peaked at 3.2M cases in 2022, fell to 3.0M in 2023, and declined to ~2.4M cases in 2024&mdash;a <strong>&minus;21% drop</strong> in the second half of 2024 alone. Diageo has publicly said it needs to &ldquo;go back to basics.&rdquo;</p>
+
+<p><strong>Teremana</strong> is the exception, not the rule: 1M+ annual cases driven by Dwayne Johnson&rsquo;s extraordinary reach and accessible pricing ($30&ndash;40). But <strong>818 Tequila</strong> (Kendall Jenner) has repriced and cut marketing spend&mdash;a rationalization signal. The &ldquo;celebrity multiplier&rdquo; is fading as consumer skepticism grows and class-action lawsuits allege additive misrepresentation across multiple brands.</p>
+
+<h2>The Additive-Free Battle Reshapes the Market</h2>
+
+<p>Nielsen data shows additive-free certified brands at $45+ are growing at <strong>10&ndash;20x the rate</strong> of non-certified competitors. Yet an estimated 70% of all tequilas contain undisclosed additives (caramel color, glycerin, oak extract, vanilla), and ~80% of brands submitted for Additive Free Alliance (AFA) certification fail testing.</p>
+
+<p>In March 2025, the <strong>CRT (Consejo Regulador del Tequila, Mexico&rsquo;s tequila regulatory body) sued the Additive Free Alliance</strong> in U.S. federal court, seeking to prohibit independent additive-free certification. This litigation is unresolved and its outcome will define whether authenticity claims survive as a consumer differentiator. A CRT victory suppresses the movement and advantages large producers. An AFA victory accelerates mandatory transparency. Regardless of outcome, consumer awareness of additives is permanently elevated.</p>
+
+<!-- PAGE 2 -->
+<div class="page-break"></div>
+
+<h2>Tequila Sub-Categories</h2>
+
+<table>
+<thead>
+<tr><th style="width:13%">Expression</th><th style="width:10%">Share</th><th style="width:24%">Trend</th><th style="width:11%">Retail</th><th style="width:42%">Outlook 2026&ndash;28</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Blanco</strong></td><td>~42% vol</td><td>Stable; cocktail culture anchor</td><td>$25&ndash;$55</td><td>Resilient. Margarita backbone + additive-free movement favor. Standard tier ($20&ndash;30) faces price competition.</td></tr>
+<tr><td><strong>Reposado</strong></td><td>~25% vol</td><td class="pos">Fastest-growing; 9.5% annual growth</td><td>$30&ndash;$55</td><td><strong>Best positioned.</strong> Sweet spot for trading-up consumers. Aging cost low at current agave prices.</td></tr>
+<tr><td><strong>A&ntilde;ejo</strong></td><td>~20% rev</td><td>Stable; aged sipping appeal</td><td>$50&ndash;$80+</td><td>Holds. Growing consumer interest in aged agave expressions. Sipping occasion gaining share.</td></tr>
+<tr><td><strong>Extra A&ntilde;ejo</strong></td><td>Small</td><td class="neg">Ultra-premium correction (&minus;8% first half of 2024)</td><td>$100&ndash;$300+</td><td>Near-term pressure from luxury pullback. Long-term scarcity story intact for top expressions.</td></tr>
+<tr><td><strong>Cristalino</strong> (aged tequila filtered to remove color, producing a clear spirit with aged flavor)</td><td>~8% prem.</td><td>Moderating; new entries launching</td><td>$45&ndash;$90</td><td>Growth decelerating. Risk of commoditization as every major house launches a Cristalino.</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+<strong>The tier, not the expression, is the defining signal.</strong> Prestige tequila ($100+ retail) continues growing at +6%, while standard tier (&lt;$30) declined &minus;3% in volume in the first half of 2024. The $30&ndash;50 premium tier&mdash;dominated by reposado and premium blanco&mdash;is the most resilient segment and the best-positioned for 2026&ndash;2028.
+</div>
+
+<h2>Forecast: 2026&ndash;2028</h2>
+
+<p>Tequila category value grows from $6.4B to <strong>$7.2&ndash;7.6B by 2028</strong> on premiumization, even as volume stays flat. Agave prices recover gradually from today&rsquo;s $0.15/kg floor toward $0.40&ndash;0.75/kg by 2028. Expect 30&ndash;40% of current brands to exit or go dormant. <em>See detailed forecast below.</em></p>
+
+<!-- SOURCES -->
+<div class="sources-page">
+<h2>Sources</h2>
+<ol>
+<li>IWSR, &ldquo;How Will the Agave Price Crash Impact Tequila?&rdquo; (2024) &mdash; <a href="https://www.theiwsr.com/insight/how-will-the-agave-price-crash-impact-tequila/">theiwsr.com</a></li>
+<li>IWSR, &ldquo;Agave Pricing Will Not Hit the Bottom Until 2026&rdquo; &mdash; <a href="https://www.thespiritsbusiness.com/2024/04/iwsr-agave-pricing-will-not-hit-the-bottom-until-2026/">thespiritsbusiness.com</a></li>
+<li>The Spirits Business, &ldquo;Agave Prices Fall as Tequila Heats Up&rdquo; (May 2024) &mdash; <a href="https://www.thespiritsbusiness.com/2024/05/agave-prices-fall-as-tequila-heats-up/">thespiritsbusiness.com</a></li>
+<li>VinePair, &ldquo;Agave Price Crash and Premium Tequila&rdquo; &mdash; <a href="https://vinepair.com/booze-news/agave-price-crash-premium-tequila/">vinepair.com</a></li>
+<li>Mexico News Daily, &ldquo;Mexico&rsquo;s 500 Million Liters of Unsold Surplus Tequila&rdquo; &mdash; <a href="https://mexiconewsdaily.com/business/mexico-500-million-liters-unsold-surplus-tequila/">mexiconewsdaily.com</a></li>
+<li>Robb Report, &ldquo;Demand for Tequila Slowing, Mexico Surplus&rdquo; &mdash; <a href="https://robbreport.com/food-drink/spirits/demand-for-tequila-slowing-mexico-surplus-1236142355/">robbreport.com</a></li>
+<li>Brunch God NY, &ldquo;Tequila&rsquo;s Boom Meets Reality&rdquo; &mdash; <a href="https://www.brunchgodny.com/industry-news/tequilas-boom-meets-reality-celebrity-brands-agave-glut-and-the-500-million-surplus">brunchgodny.com</a></li>
+<li>France24, &ldquo;After the Party: Mexican Agave Farmers Face Tequila Hangover&rdquo; (Feb 2025) &mdash; <a href="https://www.france24.com/en/live-news/20250214-after-the-party-mexican-agave-farmers-face-tequila-hangover">france24.com</a></li>
+<li>The Drinks Business, &ldquo;Can Tequila Brands Cash In on the Agave Price Crash?&rdquo; (Apr 2024) &mdash; <a href="https://www.thedrinksbusiness.com/2024/04/can-tequila-brands-cash-in-on-the-agave-price-crash/">thedrinksbusiness.com</a></li>
+<li>DISCUS, 2025 Annual Economic Briefing &amp; Tequila/Mezcal Fact Sheet &mdash; <a href="https://distilledspirits.org/news/distilled-spirits-council-annual-economic-briefing-spirits-industry-holds-steady-in-market-share-amid-economic-challenges-in-2024/">distilledspirits.org</a></li>
+<li>DISCUS, 2024 Tequila/Mezcal in the U.S. Fact Sheet (PDF) &mdash; <a href="https://www.distilledspirits.org/wp-content/uploads/2025/02/Copy-of-2024-TequilaMezcal-in-the-U.S.-Fact-Sheet-NEW1-1.pdf">distilledspirits.org (PDF)</a></li>
+<li>The Spirits Business, &ldquo;Diageo Goes Back to Basics with Casamigos&rdquo; (Feb 2025) &mdash; <a href="https://www.thespiritsbusiness.com/2025/02/diageo-goes-back-to-basics-with-casamigos/">thespiritsbusiness.com</a></li>
+<li>Teremana Tequila, Press Release: &ldquo;Record Sales of One Million Cases&rdquo; &mdash; <a href="https://www.prnewswire.com/news-releases/teremana-tequilas-record-sales-of-one-million-cases-sold-annually-driven-by-customer-demand-for-quality-and-authenticity-brand-announces-distillery-expansion-to-meet-growing-market-needs-while-maintaining-its-hand-crafted-proc-301809983.html">prnewswire.com</a></li>
+<li>Shanken News Daily, &ldquo;818 Tequila Accelerates After Revamping Pricing Strategy&rdquo; (Feb 2024) &mdash; <a href="https://www.shankennewsdaily.com/2024/02/27/34899/kendall-jenners-818-tequila-accelerates-after-revamping-pricing-strategy/">shankennewsdaily.com</a></li>
+<li>CNN, &ldquo;Tequila Popularity and Sales 2025&rdquo; (May 2025) &mdash; <a href="https://www.cnn.com/2025/05/18/food/tequila-popularity-sales-2025">cnn.com</a></li>
+<li>Bloomberg, &ldquo;Trump&rsquo;s Tariffs Threaten Celebrity Tequila Brands&rdquo; (Mar 2025) &mdash; <a href="https://www.bloomberg.com/news/articles/2025-03-08/trump-s-tariffs-threaten-celebrity-tequila-brands-with-higher-prices">bloomberg.com</a></li>
+<li>SevenFifty Daily, &ldquo;How the Conflict in Additive-Free Tequila Is Hurting Small Brands&rdquo; &mdash; <a href="https://daily.sevenfifty.com/how-the-conflict-in-additive-free-tequila-is-hurting-small-brands/">daily.sevenfifty.com</a></li>
+<li>VinePair, &ldquo;CRT Files Lawsuit Against Tequila Certification Companies&rdquo; (2025) &mdash; <a href="https://vinepair.com/booze-news/crt-files-lawsuit-against-tequila-certification-companies-2025/">vinepair.com</a></li>
+<li>Mordor Intelligence, &ldquo;Tequila Market Size, Share &amp; Trends Analysis&rdquo; &mdash; <a href="https://www.mordorintelligence.com/industry-reports/tequila-market">mordorintelligence.com</a></li>
+<li>IMARC Group, &ldquo;Top Trends Shaping the Tequila Market&rdquo; &mdash; <a href="https://www.imarcgroup.com/insight/top-trends-shaping-tequila-market">imarcgroup.com</a></li>
+<li>Mezcalistas, &ldquo;2024 Mezcal Sales and Export Numbers&rdquo; &mdash; <a href="https://www.mezcalistas.com/2024-mezcal-sales-and-export-numbers/">mezcalistas.com</a></li>
+<li>NPR, &ldquo;Mexico&rsquo;s Wild Agave Plants Are Disappearing. Will Mezcal Follow?&rdquo; (Feb 2024) &mdash; <a href="https://www.npr.org/2024/02/04/1229044775/mexicos-wild-agave-plants-are-disappearing-will-mezcal-follow/">npr.org</a></li>
+<li>Washington Post, &ldquo;Mezcal Mexico Wild Agave&rdquo; (2024) &mdash; <a href="https://www.washingtonpost.com/world/interactive/2024/mezcal-mexico-wild-agave/">washingtonpost.com</a></li>
+<li>Tequila Tracker, &ldquo;2024 NOM List Updates&rdquo; &mdash; <a href="https://www.tequilatracker.net/2024-nom-list-updates.aspx">tequilatracker.net</a></li>
+<li>G4 Tequila, &ldquo;Contract Brand vs. Producer-Owned Tequila&rdquo; &mdash; <a href="https://g4tequilas.com/contract-brand-vs-producer-owned-tequila-house-brand/">g4tequilas.com</a></li>
+<li>Mexico Business News, &ldquo;Tequila Industry Prioritizes Small Agave Producers&rdquo; &mdash; <a href="https://mexicobusiness.news/agribusiness/news/tequila-industry-prioritizes-small-agave-producers">mexicobusiness.news</a></li>
+<li>Park Street Imports, &ldquo;Tracking Beverage Alcohol Tariffs&rdquo; (live tracker) &mdash; <a href="https://www.parkstreet.com/tracking-the-latest-updates-on-beverage-alcohol-tariffs/">parkstreet.com</a></li>
+<li>Honigman, &ldquo;USMCA Tariff Alert: Tequila and Mexican Spirits&rdquo; &mdash; <a href="https://www.honigman.com/alert-2897">honigman.com</a></li>
+<li>Brauwelt International, &ldquo;Mexican Tequila Exempt from U.S. Tariffs&mdash;For Now&rdquo; &mdash; <a href="https://brauwelt.com/en/international-report/europe-russia/648048-mexican-tequila-and-canadian-whiskey-exempt-from-us-tariffs-for-now">brauwelt.com</a></li>
+<li>CRT, &ldquo;With Rising Tariffs, Tequila Aims to Expand Into New Markets&rdquo; (Apr 2025) &mdash; <a href="https://www.crt.org.mx/en/2025/04/01/with-rising-tariffs-in-the-united-states-tequila-aims-to-expand-into-new-markets/">crt.org.mx</a></li>
+</ol>
+</div>
+
+<div class="page-break"></div>
+
+<h2>Forecast Detail: Agave, Tequila &amp; Mezcal</h2>
+
+<table style="width:70%;">
+<tr><th style="width:15%">Year</th><th style="width:25%">Agave (USD/kg)</th><th style="width:60%">Signal</th></tr>
+<tr><td>2026</td><td>$0.15&ndash;0.30</td><td>Continued floor; surplus persists</td></tr>
+<tr><td>2027</td><td>$0.25&ndash;0.50</td><td>Gradual normalization begins</td></tr>
+<tr><td>2028</td><td>$0.40&ndash;0.75</td><td>Recovery if no new planting surge</td></tr>
+</table>
+
+<p><strong>Tequila:</strong> Volume holds flat at ~31M cases, but value grows from $6.4B to <strong>$7.2&ndash;7.6B by 2028</strong> as consumers trade up to the $30&ndash;50 premium tier. Margins peak in 2026&ndash;27, then compress as agave prices normalize. Expect 30&ndash;40% of current brands to exit by 2028.</p>
+
+<p><strong>Mezcal:</strong> The inverse of tequila&mdash;genuinely supply-constrained. Wild agave species require 12&ndash;35 years to mature and cannot be cultivated at scale. U.S. imports grow from $108M to <strong>$150&ndash;170M by 2028</strong>, with prices rising 5&ndash;8% annually.</p>
+
+<p><strong>Key risks:</strong> A 25% tariff (if USMCA&mdash;the U.S.-Mexico-Canada trade agreement&mdash;exemptions narrow) would raise retail prices 15&ndash;20%. The CRT vs. Additive Free Alliance litigation will reshape authenticity competition. The agave farmer crisis poses a growing reputational risk.</p>
+
+<script>
+// Chart 1: Agave Price Cycle
+new Chart(document.getElementById('chart1').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: ['2018','2019','2020','2021','H1 22','Nov 22','H1 23','Nov 23','Jan 24','H2 24','2025','2026F','2027F','2028F'],
+    datasets: [{
+      label: 'MXN/kg',
+      data: [0.53, 0.42, 0.47, 0.95, 1.47, 1.70, 1.26, 0.87, 0.45, 0.26, 0.15, 0.23, 0.40, 0.63],
+      borderColor: '#b5651d',
+      backgroundColor: 'rgba(181,101,29,0.10)',
+      fill: true, tension: 0.35, pointRadius: 3.5,
+      pointBackgroundColor: ctx => ctx.dataIndex >= 11 ? '#fff' : '#b5651d',
+      pointBorderColor: '#b5651d', pointBorderWidth: 1.5, borderWidth: 2.5,
+      segment: { borderDash: ctx => ctx.p1DataIndex >= 11 ? [5,3] : [] }
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => '$' + ctx.raw.toFixed(2) + '/kg' } },
+      annotation: { annotations: {
+        peak: { type:'label', xValue:'Nov 22', yValue:1.85, content:['Peak: $1.70/kg'], font:{size:8,weight:'bold'}, color:'#c0392b' },
+        floor: { type:'label', xValue:'2025', yValue:0.40, content:['Floor: $0.15/kg'], font:{size:8,weight:'bold'}, color:'#27ae60' },
+        fc: { type:'line', xMin:'2026F', xMax:'2026F', borderColor:'rgba(0,0,0,0.15)', borderWidth:1, borderDash:[3,3],
+              label:{display:true,content:'Forecast',position:'start',font:{size:7},color:'#888'} }
+      }}
+    },
+    scales: {
+      x: { ticks:{font:{size:7},maxRotation:45}, grid:{display:false} },
+      y: { ticks:{font:{size:8},callback:v=>'$'+v.toFixed(2)}, grid:{color:'#eae6e1'}, min:0, max:2.0 }
+    }
+  }
+});
+
+// Chart 2: Margin Asymmetry
+new Chart(document.getElementById('chart2').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['2022 (Peak Agave)', '2025 (Floor Agave)'],
+    datasets: [
+      { label:'Agave cost/bottle', data:[11,1.5], backgroundColor:'#b5651d', borderRadius:3, barPercentage:0.5 },
+      { label:'Avg. premium retail', data:[42,42], backgroundColor:'#1b2a4a', borderRadius:3, barPercentage:0.5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position:'bottom', labels:{font:{size:8},boxWidth:12,padding:8} },
+      tooltip: { callbacks:{label:ctx=>ctx.dataset.label+': $'+ctx.raw} },
+      annotation: { annotations: {
+        m1: { type:'label', xValue:0, yValue:27, content:['Margin gap:','$31/bottle'], font:{size:7.5,weight:'bold'}, color:'#5a6a7a' },
+        m2: { type:'label', xValue:1, yValue:27, content:['Margin gap:','$40.50/bottle'], font:{size:7.5,weight:'bold'}, color:'#27ae60' }
+      }}
+    },
+    scales: {
+      x: { ticks:{font:{size:8}}, grid:{display:false} },
+      y: { ticks:{font:{size:8},callback:v=>'$'+v}, grid:{color:'#eae6e1'}, min:0, max:50 }
+    }
+  }
+});
+</script>
+</body>
+</html>
